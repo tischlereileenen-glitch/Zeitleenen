@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de" translate="no" class="notranslate">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="google" content="notranslate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#7a4d1f" />
+    <!-- index.html niemals länger cachen — Updates müssen sofort sichtbar werden -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Tischlerei Leenen – Zeiterfassung</title>
+    <meta name="description" content="Mobile Zeiterfassung für die Tischlerei Leenen: Projekte, Tätigkeiten, Überstunden und Auswertung.">
+
+
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/a4aaec57-0266-46bc-a4f7-1a9a3b1e5bc9">
+    <meta name="twitter:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/a4aaec57-0266-46bc-a4f7-1a9a3b1e5bc9">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    
+    
+
+    <!-- PWA / iOS -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Leenen Zeit">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- Preconnect to critical origins (backend + font CDN) to shorten the network dependency chain -->
+    <!-- Supabase REST calls sind CORS-Requests (supabase-js sendet Origin-Header
+         und apikey/Authorization-Header). Daher MUSS der preconnect mit
+         `crossorigin` deklariert sein, sonst wird die vorgewärmte Verbindung
+         von Lighthouse als „unused preconnect" gemeldet und nicht wiederverwendet. -->
+    <link rel="preconnect" href="https://rurzzssrkwgwdcmmvouo.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://rurzzssrkwgwdcmmvouo.supabase.co">
+
+    <style>
+      /* Initial paint placeholder. Uses the SAME tailwind class names and
+         DOM structure as the Login page header so Lighthouse identifies the
+         pre-hydration <h1> as the same LCP element as the post-hydration one
+         (Element render delay → ~0). React replaces #root on mount. */
+      #root > .min-h-screen {
+        min-height: 100vh;
+        background: #f5ede0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      #root .mx-auto {
+        max-width: 28rem;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 2rem 1rem;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      #root .mb-8 {
+        margin-bottom: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      /* Spacer reserves height for the Hammer icon badge (h-16 = 64px + mb-3 = 12px) */
+      #root .mb-8 > .initial-lcp-spacer {
+        height: 76px;
+      }
+      #root h1.text-2xl {
+        font-size: 1.5rem;
+        line-height: 2rem;
+        font-weight: 700;
+        margin: 0;
+        color: #7a4d1f;
+      }
+      #root .text-sm {
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        font-weight: 400;
+        margin: 0;
+        color: #8a6a3a;
+      }
+    </style>
+    <meta property="og:title" content="Tischlerei Leenen – Zeiterfassung">
+  <meta name="twitter:title" content="Tischlerei Leenen – Zeiterfassung">
+  <meta property="og:description" content="Mobile Zeiterfassung für die Tischlerei Leenen: Projekte, Tätigkeiten, Überstunden und Auswertung.">
+  <meta name="twitter:description" content="Mobile Zeiterfassung für die Tischlerei Leenen: Projekte, Tätigkeiten, Überstunden und Auswertung.">
+</head>
+  <body translate="no" class="notranslate">
+    <div id="root" translate="no" class="notranslate"><div class="min-h-screen"><div class="mx-auto"><div class="mb-8"><div class="initial-lcp-spacer"></div><h1 class="text-2xl">Tischlerei Leenen</h1><p class="text-sm">Zeiterfassung</p></div></div></div></div>
+    <script>
+      // Globales Fehler-Logging — taucht direkt im Browser-Inspektor auf,
+      // auch wenn React noch gar nicht gemountet hat.
+      window.addEventListener("error", function (e) {
+        console.error("[GlobalError]", e.message, e.filename + ":" + e.lineno, e.error);
+      });
+      window.addEventListener("unhandledrejection", function (e) {
+        console.error("[UnhandledRejection]", e.reason);
+      });
+
+      // Initial-Load-Watchdog: Wenn die App nach 5 Sek. nicht gemountet hat
+      // (z. B. weil ein Chunk hängt oder ein Cache-Eintrag kaputt ist),
+      // einmalig hart neu laden. SessionStorage verhindert Endlos-Loop.
+      (function () {
+        var RELOAD_KEY = "leenen_initial_reload_done";
+        window.__APP_MOUNTED__ = false;
+        setTimeout(function () {
+          if (window.__APP_MOUNTED__) return;
+          if (sessionStorage.getItem(RELOAD_KEY)) {
+            console.error("[Watchdog] App nach 5s nicht gemountet — Reload bereits versucht, gebe auf.");
+            return;
+          }
+          console.warn("[Watchdog] App nach 5s nicht gemountet — erzwinge Reload.");
+          sessionStorage.setItem(RELOAD_KEY, "1");
+          try {
+            if ("caches" in window) {
+              caches.keys().then(function (keys) {
+                keys.forEach(function (k) { caches.delete(k); });
+              });
+            }
+          } catch (e) {}
+          window.location.reload();
+        }, 5000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

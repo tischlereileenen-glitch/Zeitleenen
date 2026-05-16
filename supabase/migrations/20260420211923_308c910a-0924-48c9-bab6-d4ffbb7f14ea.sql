@@ -1,0 +1,1 @@
+DELETE FROM public.vacation_entries WHERE id = '937ed8ce-9a4a-4ac6-a6a3-b2f543a1c916';
