@@ -1,0 +1,1 @@
+DELETE FROM public.time_entries WHERE id = '0eb6bb6d-1224-4a27-ae30-c70f35295bcd';

@@ -1,0 +1,375 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Premium-Typografie: Inter (UI) + ein wärmerer Display-Font für Headlines */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+/* Tischlerei Leenen Design System – warmes Handwerker-Holz, Premium-Look */
+@layer base {
+  :root {
+    --background: 35 30% 96%;
+    --foreground: 25 50% 6%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 25 50% 6%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 50% 6%;
+
+    /* Holz-Braun als Primärfarbe */
+    --primary: 25 60% 26%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 25 65% 40%;
+    --wood-button-foreground: 0 0% 100%;
+
+    /* Helles Holz — etwas dunkler für besseren Kontrast zu weißem Hintergrund */
+    --secondary: 30 40% 80%;
+    --secondary-foreground: 25 65% 6%;
+
+    --muted: 30 28% 84%;
+    --muted-foreground: 25 45% 12%;
+
+    /* Sägespan-Akzent — dunkler, damit weiße Schrift darauf knallt */
+    --accent: 28 75% 38%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 75% 40%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 130 55% 30%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 35 95% 42%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 25 30% 58%;
+    --input: 25 30% 58%;
+    --ring: 25 60% 26%;
+
+    --radius: 0.75rem;
+
+    /* Gradients — Premium-Holz-Atmosphäre mit weicher Tiefe */
+    --gradient-wood: linear-gradient(135deg, hsl(25 60% 28%), hsl(28 70% 46%));
+    --gradient-warm: linear-gradient(180deg, hsl(38 45% 98%) 0%, hsl(32 38% 94%) 60%, hsl(28 32% 90%) 100%);
+    --gradient-glow: radial-gradient(1200px 600px at 10% -10%, hsl(28 80% 70% / 0.18), transparent 60%),
+                     radial-gradient(900px 500px at 110% 10%, hsl(25 60% 40% / 0.14), transparent 60%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100% / 0.9) 0%, hsl(35 30% 98% / 0.85) 100%);
+
+    /* Shadows — schichtweise, weich, Premium */
+    --shadow-soft: 0 1px 2px hsl(25 35% 15% / 0.04), 0 2px 8px -2px hsl(25 35% 15% / 0.06);
+    --shadow-elevated: 0 1px 2px hsl(25 35% 15% / 0.06), 0 12px 32px -12px hsl(25 35% 15% / 0.18);
+    --shadow-wood: 0 1px 2px hsl(25 55% 20% / 0.12), 0 10px 30px -10px hsl(25 55% 32% / 0.32);
+    --shadow-glow: 0 0 0 1px hsl(28 60% 50% / 0.10), 0 20px 60px -20px hsl(28 70% 50% / 0.30);
+
+    /* Abwesenheitstypen — eigene Farben pro Kategorie */
+    --vac-urlaub: 145 55% 38%;        /* grün */
+    --vac-krank: 0 70% 50%;           /* rot */
+    --vac-schule: 215 75% 50%;        /* blau */
+    --vac-sonderurlaub: 280 55% 50%;  /* lila */
+    --vac-unbezahlt: 0 80% 45%;       /* kräftiges rot */
+    --vac-feiertag: 15 55% 55%;       /* warmes orange-rot, gleich wie Sonntag */
+    --break-color: 35 75% 50%;        /* warmes amber für Pausen */
+
+    /* Wochenendfarben — kräftiger für bessere Erkennbarkeit */
+    --week-saturday: 35 25% 88%;      /* Samstag — kräftigeres warmes Grau/Beige */
+    --week-sunday: 15 55% 55%;        /* Sonntag — warmes orange-rot, wie Feiertag */
+
+    --sidebar-background: 30 35% 94%;
+    --sidebar-foreground: 25 35% 20%;
+    --sidebar-primary: 25 55% 32%;
+    --sidebar-primary-foreground: 35 30% 96%;
+    --sidebar-accent: 30 40% 88%;
+    --sidebar-accent-foreground: 25 45% 20%;
+    --sidebar-border: 30 25% 82%;
+    --sidebar-ring: 25 55% 32%;
+  }
+
+  .dark {
+    --background: 25 20% 10%;
+    --foreground: 35 25% 92%;
+
+    --card: 25 20% 13%;
+    --card-foreground: 35 25% 92%;
+
+    --popover: 25 20% 13%;
+    --popover-foreground: 35 25% 92%;
+
+    --primary: 35 70% 55%;
+    --primary-foreground: 25 35% 15%;
+    --primary-glow: 35 80% 65%;
+    --wood-button-foreground: 0 0% 100%;
+
+    --secondary: 25 15% 20%;
+    --secondary-foreground: 35 25% 92%;
+
+    --muted: 25 15% 18%;
+    --muted-foreground: 35 20% 78%;
+
+    --accent: 35 70% 55%;
+    --accent-foreground: 25 35% 15%;
+
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 130 40% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 35 90% 55%;
+    --warning-foreground: 25 35% 15%;
+
+    --border: 25 15% 35%;
+    --input: 25 15% 35%;
+    --ring: 35 70% 55%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1, "cv11" 1;
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image: var(--gradient-glow), var(--gradient-warm);
+    background-attachment: fixed;
+  }
+  html, body, #root { -webkit-text-size-adjust: 100%; }
+
+  /* Display-Schrift für Headlines — wärmer, hochwertiger, mit Fluid-Typografie */
+  h1, h2, h3, h4, h5, h6 {
+    color: hsl(25 55% 12%);
+    font-family: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.022em;
+    line-height: 1.15;
+  }
+  h1 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); font-weight: 900; letter-spacing: -0.03em; }
+  h2 { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); }
+  h3 { font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem); }
+  h4 { font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.1rem); }
+
+  /* Labels & Tabellen-Köpfe konsistent kräftig */
+  label { font-weight: 700; color: hsl(var(--foreground)); }
+
+  /* Muted-Text dunkler, damit auch Hilfstexte gut lesbar sind */
+  .text-muted-foreground { color: hsl(var(--muted-foreground)) !important; font-weight: 600; }
+
+  /* Tabellen: kräftigere Trennlinien, klarere Header, bessere Lesbarkeit */
+  table { @apply text-foreground; }
+  thead th {
+    color: hsl(var(--foreground) / 0.85) !important;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.7rem;
+    background-color: hsl(var(--secondary) / 0.55);
+    border-bottom: 1px solid hsl(var(--border) / 0.7);
+  }
+  tbody td {
+    font-weight: 600;
+    color: hsl(var(--foreground));
+  }
+  tbody tr { border-bottom: 1px solid hsl(var(--border) / 0.85); }
+  tbody tr:hover { background-color: hsl(var(--secondary) / 0.6) !important; }
+  tbody tr.awh-row,
+  tbody tr.awh-row:hover {
+    background-color: hsl(var(--card)) !important;
+  }
+  tbody tr.awh-row td,
+  tbody tr.awh-row td *,
+  tbody tr.awh-row button,
+  tbody tr.awh-row svg {
+    color: hsl(var(--destructive)) !important;
+  }
+
+  /* Inputs & Selects: kräftigerer Rand und dunklerer Text */
+  input, textarea, select {
+    color: hsl(var(--foreground));
+    font-weight: 500;
+  }
+  input::placeholder, textarea::placeholder {
+    color: hsl(var(--muted-foreground) / 0.85);
+  }
+
+  /* Größere Touch-Targets auf Mobil */
+  button, a, [role="button"] { @apply select-none; }
+
+  /* Dunkle Buttons (Holz-Braun, Gradient, Destructive, Accent, Warning, Success)
+     → IMMER reinweiße, kräftige Schrift mit leichtem Schatten für maximale Lesbarkeit */
+  .bg-primary, .bg-wood, .bg-destructive, .bg-accent, .bg-warning, .bg-success,
+  button.bg-primary, button.bg-wood, button.bg-destructive,
+  button.bg-accent, button.bg-warning, button.bg-success,
+  [class*="bg-primary"], [class*="bg-wood"] {
+    color: hsl(var(--wood-button-foreground)) !important;
+    text-shadow: 0 1px 2px hsl(25 50% 8% / 0.35);
+    font-weight: 700;
+  }
+  .bg-primary svg, .bg-wood svg, .bg-destructive svg,
+  .bg-accent svg, .bg-warning svg, .bg-success svg {
+    color: hsl(var(--wood-button-foreground)) !important;
+  }
+
+  /* Helle Buttons (Secondary, Muted, Outline, Ghost) → kräftige dunkle Schrift */
+  .bg-secondary, .bg-muted, .bg-card, .bg-background,
+  button.bg-secondary, button.bg-muted {
+    color: hsl(var(--foreground)) !important;
+    font-weight: 700;
+  }
+  .bg-secondary svg, .bg-muted svg { color: hsl(var(--foreground)) !important; }
+
+  /* Link-Variante & Outline-Buttons NICHT überschreiben */
+  .bg-transparent, .text-primary { text-shadow: none !important; }
+
+  /* Inputs/Selects/Buttons konsistente Höhe & Padding für sauberen Look */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select, textarea {
+    border-width: 1.5px;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):focus,
+  select:focus, textarea:focus {
+    border-color: hsl(var(--primary));
+  }
+
+  /* Stunden-/Zahlen-Anzeigen: tabellarische Ziffern für saubere Spalten */
+  .tabular-nums, td, .font-mono { font-variant-numeric: tabular-nums; }
+}
+
+@layer utilities {
+  /* Abwesenheits-Farb-Utilities — kräftigere Hintergründe & dunklere Schrift für Lesbarkeit */
+  .vac-urlaub-bg { background-color: hsl(var(--vac-urlaub) / 0.18); border-color: hsl(var(--vac-urlaub) / 0.6); }
+  .vac-urlaub-text { color: hsl(145 65% 25%); font-weight: 700; }
+  .vac-krank-bg { background-color: hsl(var(--vac-krank) / 0.18); border-color: hsl(var(--vac-krank) / 0.6); }
+  .vac-krank-text { color: hsl(0 75% 38%); font-weight: 700; }
+  .vac-schule-bg { background-color: hsl(var(--vac-schule) / 0.18); border-color: hsl(var(--vac-schule) / 0.6); }
+  .vac-schule-text { color: hsl(215 80% 38%); font-weight: 700; }
+  .vac-sonderurlaub-bg { background-color: hsl(var(--vac-sonderurlaub) / 0.18); border-color: hsl(var(--vac-sonderurlaub) / 0.6); }
+  .vac-sonderurlaub-text { color: hsl(280 60% 38%); font-weight: 700; }
+  .vac-unbezahlt-bg { background-color: hsl(var(--vac-unbezahlt) / 0.18); border-color: hsl(var(--vac-unbezahlt) / 0.6); }
+  .vac-unbezahlt-text { color: hsl(0 80% 35%); font-weight: 700; }
+  .vac-feiertag-bg { background-color: hsl(var(--vac-feiertag) / 0.25); border-color: hsl(var(--vac-feiertag) / 0.7); }
+  .vac-feiertag-text { color: hsl(15 65% 38%); font-weight: 700; }
+  .break-bg { background-color: hsl(var(--break-color) / 0.2); }
+  .break-text { color: hsl(35 85% 32%); font-weight: 700; }
+  .break-skipped-bg { background-color: hsl(var(--muted)); }
+
+  /* Wochenendfarben */
+  .week-sat-bg { background-color: hsl(var(--week-saturday) / 0.5); border-color: hsl(var(--border)); }
+  .week-sun-bg { background-color: hsl(var(--week-sunday) / 0.22); border-color: hsl(var(--week-sunday) / 0.5); }
+  .week-holiday-bg { background-color: hsl(var(--vac-feiertag) / 0.22); border-color: hsl(var(--vac-feiertag) / 0.6); }
+  .week-holiday-text { color: hsl(var(--vac-feiertag)); }
+  .week-sun-text { color: hsl(var(--week-sunday)); }
+
+  .bg-wood { background: var(--gradient-wood); }
+  .bg-warm { background: var(--gradient-warm); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-elevated { box-shadow: var(--shadow-elevated); }
+  .shadow-wood { box-shadow: var(--shadow-wood); }
+
+  .holzlisten-table-header {
+    background: var(--gradient-wood);
+    color: hsl(var(--wood-button-foreground)) !important;
+    box-shadow: var(--shadow-wood);
+    text-shadow: 0 1px 2px hsl(25 50% 8% / 0.35);
+    font-weight: 700;
+  }
+  .holzlisten-table-header * {
+    color: hsl(var(--wood-button-foreground)) !important;
+    text-shadow: inherit;
+    font-weight: 700;
+  }
+
+  /* Holz-Notizblock: warmer Holzton mit feinen Maserungs-Linien */
+  .wood-board {
+    background-color: hsl(30 45% 86%);
+    background-image:
+      /* horizontale Linierung wie auf einem Notizblock */
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 27px,
+        hsl(25 35% 35% / 0.18) 27px,
+        hsl(25 35% 35% / 0.18) 28px
+      ),
+      /* leichte vertikale Holz-Maserung */
+      repeating-linear-gradient(
+        90deg,
+        hsl(25 45% 70% / 0.18) 0,
+        hsl(25 45% 70% / 0.18) 2px,
+        transparent 2px,
+        transparent 6px
+      );
+    border: 1px solid hsl(25 45% 55% / 0.45);
+    box-shadow:
+      inset 0 0 0 1px hsl(35 60% 95% / 0.5),
+      var(--shadow-soft);
+    border-radius: var(--radius);
+  }
+  .wood-chip {
+    background-color: hsl(30 50% 78%);
+    color: hsl(25 45% 22%);
+    border: 1px solid hsl(25 45% 50% / 0.55);
+    box-shadow: 0 1px 0 hsl(25 35% 25% / 0.15);
+  }
+  .wood-chip:hover { background-color: hsl(30 55% 82%); }
+  .wood-chip-active {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border-color: hsl(var(--primary));
+  }
+
+  /* Premium Glass + Card Utilities */
+  .glass {
+    background: hsl(0 0% 100% / 0.72);
+    backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    border: 1px solid hsl(25 35% 70% / 0.35);
+  }
+  .glass-strong {
+    background: hsl(0 0% 100% / 0.86);
+    backdrop-filter: saturate(160%) blur(18px);
+    -webkit-backdrop-filter: saturate(160%) blur(18px);
+    border-bottom: 1px solid hsl(25 35% 70% / 0.40);
+  }
+  .card-premium {
+    background: var(--gradient-card);
+    border: 1px solid hsl(25 35% 70% / 0.35);
+    border-radius: calc(var(--radius) + 2px);
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease;
+  }
+  .card-premium:hover {
+    box-shadow: var(--shadow-elevated);
+    border-color: hsl(25 45% 55% / 0.55);
+  }
+  .ring-glow { box-shadow: 0 0 0 4px hsl(28 80% 55% / 0.18), var(--shadow-elevated); }
+
+  /* Premium Animations */
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float-soft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+  .animate-fade-in-up { animation: fade-in-up .45s cubic-bezier(.2,.8,.2,1) both; }
+  .animate-float-soft { animation: float-soft 4.5s ease-in-out infinite; }
+}
+
+/* Smooth scroll & angenehme Selektion */
+html { scroll-behavior: smooth; }
+::selection { background: hsl(28 80% 55% / 0.28); color: hsl(var(--foreground)); }
+
+/* Hübschere Scrollbars (WebKit) */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: hsl(25 30% 55% / 0.45);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: hsl(25 40% 45% / 0.65); }

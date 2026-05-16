@@ -1,0 +1,1 @@
+DELETE FROM public.time_entries WHERE id IN ('319699b1-bd10-4d8d-89c7-6706a86d0a51', 'ab77e06a-e22e-4001-9460-86cb9054b3c3');
